@@ -1,0 +1,9 @@
+# Ignore Python bytecode
+__pycache__/
+*.pyc
+
+# Ignore macOS folder metadata
+.DS_Store
+
+# Ignore local server file (optional – won’t hurt to include it)
+server.py

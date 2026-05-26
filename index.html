@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lammy Periodic Table – 3D Interactive</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <h1>⚛️ Lammy Periodic Table</h1>
+        <p class="subtitle">Interactive 3D Periodic Table of Elements</p>
+    </header>
+
+    <!-- Mode Selector -->
+    <nav class="mode-selector">
+        <button class="mode-btn active" data-mode="normal">📊 Normal Mode</button>
+        <button class="mode-btn" data-mode="spiral">🌀 Spiral Mode (3D)</button>
+        <button class="mode-btn" data-mode="cube">🧊 Cube Mode (3D)</button>
+        <button class="mode-btn" data-mode="radix">☸️ Radix Mode (3D)</button>
+        <button class="mode-btn" data-mode="category">🏷️ Sort by Type (3D)</button>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Normal 2D Periodic Table -->
+        <div id="normal-view" class="view-container active">
+            <div class="periodic-table-grid" id="periodic-grid"></div>
+            <div class="legend-row" id="legend-row"></div>
+        </div>
+
+        <!-- 3D Viewport -->
+        <div id="three-view" class="view-container">
+            <canvas id="three-canvas"></canvas>
+            <div class="controls-hint">
+                🖱️ Scroll to zoom &nbsp;|&nbsp; 🖱️ Drag to rotate &nbsp;|&nbsp; ⌨️ Arrow keys to orbit &nbsp;|&nbsp; +/- to zoom
+            </div>
+        </div>
+
+        <!-- Info Side Panel -->
+        <div class="info-panel" id="info-panel">
+            <div class="info-placeholder">👆 Click or hover over an element to see details</div>
+            <div class="info-content" id="info-content" style="display:none;">
+                <div class="info-symbol" id="info-symbol"></div>
+                <h2 class="info-name" id="info-name"></h2>
+                <div class="info-details">
+                    <div class="info-row"><span>Atomic Number:</span><span id="info-number"></span></div>
+                    <div class="info-row"><span>Atomic Weight:</span><span id="info-weight"></span></div>
+                    <div class="info-row"><span>Category:</span><span id="info-category"></span></div>
+                    <div class="info-row"><span>Electron Config:</span><span id="info-electron"></span></div>
+                    <div class="info-row"><span>Discovered By:</span><span id="info-discoverer"></span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>🔬 <strong>Lammy Periodic Table</strong> — Interactive 3D Exploration of the Elements</p>
+        <p class="footer-small">All 118 elements • Multiple 3D visualization modes • Electron configurations included</p>
+    </footer>
+
+    <!-- Three.js Import Map (CDN) -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>
